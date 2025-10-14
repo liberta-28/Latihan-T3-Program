@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Screen Layout</title>
+    <style>
+        /* Reset default untuk full screen */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* 100% tinggi viewport */
+            overflow: hidden; /* Hindari scroll jika tidak perlu */
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Header dan Footer fixed height, sisanya fill */
+        header, footer {
+            background-color: #FFDAB9;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box; /* Include padding dalam ukuran */
+        }
+        
+        nav {
+            background-color: #ADD8E6;
+            text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        
+        /* Tabel utama mengisi sisa ruang vertikal */
+        table {
+            width: 100%;
+            height: calc(100vh - 120px - 70px); /* Sesuaikan dengan tinggi header (120px approx), nav (70px approx), footer (120px) */
+            border-collapse: collapse; /* Hilangkan border ganda */
+            table-layout: fixed; /* Fixed layout untuk konsistensi */
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        /* Konten utama */
+        .main-content {
+            background-color: #FFC0CB;
+            width: 70%;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: #C1E1C1;
+            width: 30%;
+        }
+        
+        /* Responsif untuk mobile (opsional) */
+        @media (max-width: 768px) {
+            .main-content, .sidebar {
+                width: 100%;
+                display: block; /* Stack vertikal di mobile */
+            }
+            table {
+                height: auto; /* Auto height di mobile */
+            }
+            body {
+                overflow-y: auto; /* Izinkan scroll vertikal di mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        HEADER
+    </header>
+
+    <!-- Navigasi -->
+    <nav>
+        NAVIGASI
+    </nav>
+
+    <!-- Layout utama menggunakan tabel -->
+    <table>
+        <tr>
+            <!-- Konten utama -->
+            <td class="main-content">
+                <h1>Heading 1</h1>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
+                    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+                <!-- Tambahkan lebih banyak konten jika perlu untuk testing height -->
+                <p>
+                    Konten tambahan untuk mengisi ruang. Ini akan mengalir secara alami.
+                </p>
+            </td>
+            <!-- Sidebar / Menu -->
+            <td class="sidebar">
+                <p><strong>Menu:</strong></p>
+                <ul>
+                    <li>Home</li>
+                    <li>Berita</li>
+                    <li>Layanan</li>
+                    <li>Kontak</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <footer>
+        FOOTER
+    </footer>
+</body>
+</html>
