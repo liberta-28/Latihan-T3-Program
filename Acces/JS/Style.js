@@ -1,305 +1,399 @@
-// custom.js - Enhanced Baskin Robbins Effects
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Baskin Robbins Website Loaded Successfully! 🍦');
+    
+    // Initialize all features
+    initializeChart();
+    initializeNavbarScroll();
+    initializeBackToTop();
+    initializeSmoothScroll();
+    initializeAnimations();
+    initializeContactForm();
+    initializeMenuInteractions();
+});
 
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("Baskin Robbins JS Loaded!");
+// ===== CHART INITIALIZATION =====
+function initializeChart() {
+    const ctx = document.getElementById('myChart');
+    
+    if (!ctx) {
+        console.log('Chart canvas not found');
+        return;
+    }
 
-    // ===== NAVBAR SCROLL EFFECT =====
-    const navbar = document.querySelector(".navbar");
-    window.addEventListener("scroll", function () {
+    try {
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Chocolate', 'Vanilla', 'Strawberry', 'Mint Chip', 'Cookies & Cream', 'Butter Pecan'],
+                datasets: [{
+                    label: '# of Votes',
+                    data: [18, 16, 14, 12, 10, 8],
+                    backgroundColor: [
+                        '#D70060', // BR Pink
+                        '#0047AB', // BR Blue
+                        '#FF6B8B', // Pink
+                        '#98FB98', // Mint
+                        '#D2B48C', // Cookie
+                        '#DAA520'  // Pecan
+                    ],
+                    borderWidth: 3,
+                    borderRadius: 12,
+                    borderColor: '#ffffff',
+                    hoverBorderWidth: 4,
+                    hoverBorderColor: '#FFD700'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: '#333',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#FFD700',
+                        bodyColor: '#ffffff',
+                        borderColor: '#D70060',
+                        borderWidth: 2,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return `Votes: ${context.parsed.y}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 20,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#333',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            },
+                            stepSize: 2
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#333',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+        console.log('Chart initialized successfully! 📊');
+    } catch (error) {
+        console.error('Error initializing chart:', error);
+    }
+}
+
+// ===== NAVBAR SCROLL EFFECT =====
+function initializeNavbarScroll() {
+    const navbar = document.querySelector('.custom-navbar');
+    
+    if (!navbar) return;
+    
+    window.addEventListener('scroll', function() {
         if (window.scrollY > 100) {
-            navbar.style.background = "linear-gradient(135deg, #D70060 0%, #0047AB 100%)";
-            navbar.style.backdropFilter = "blur(10px)";
+            navbar.classList.add('scrolled');
         } else {
-            navbar.style.background = "";
-            navbar.style.backdropFilter = "";
+            navbar.classList.remove('scrolled');
         }
     });
+}
 
-    // ===== ENHANCED MENU ITEMS INTERACTION =====
-    const menuItems = document.querySelectorAll('.col-sm-4');
+// ===== BACK TO TOP BUTTON =====
+function initializeBackToTop() {
+    const backToTop = document.getElementById('backToTop');
     
-    menuItems.forEach((item, index) => {
-        const img = item.querySelector('img');
-        const title = item.querySelector('h2');
-        const imgContainer = item.querySelector('.img-hover-zoom');
-        
-        // Add ice cream flavor data
-        const flavors = [
-            { name: "Cup", color: "#FF6B9D", emoji: "🍨" },
-            { name: "Cone", color: "#4FC3F7", emoji: "🍦" },
-            { name: "Sundaes", color: "#FFD54F", emoji: "🍧" }
-        ];
-        
-        const flavor = flavors[index];
-        
-        // Mouse enter effect
-        item.addEventListener('mouseenter', function() {
-            // Scale and lift effect
-            this.style.transform = 'translateY(-15px) scale(1.05)';
-            this.style.boxShadow = `0 25px 50px ${flavor.color}40`;
-            
-            // Bounce animation for image
-            img.style.animation = 'bounce 0.6s ease';
-            
-            // Color change for title
-            title.style.color = flavor.color;
-            title.style.transform = 'scale(1.1)';
-            title.innerHTML = `${flavor.emoji} ${flavor.name} ${flavor.emoji}`;
-            
-            // Add sparkle particles
-            createSparkleParticles(this, flavor.color);
-            
-            // Add border glow
-            imgContainer.style.borderColor = flavor.color;
-            imgContainer.style.boxShadow = `0 0 20px ${flavor.color}`;
+    if (!backToTop) return;
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+    
+    backToTop.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
         });
-        
-        // Mouse leave effect
-        item.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-            this.style.boxShadow = '0 10px 30px rgba(215, 0, 96, 0.1)';
-            
-            // Reset title
-            title.style.color = '';
-            title.style.transform = 'scale(1)';
-            title.innerHTML = flavor.name;
-            
-            // Remove particles
-            removeParticles(this);
-            
-            // Reset image container
-            imgContainer.style.borderColor = '';
-            imgContainer.style.boxShadow = '';
-        });
-        
-        // Click effect - Show flavor details
-        item.addEventListener('click', function(e) {
+    });
+}
+
+// ===== SMOOTH SCROLL FOR NAVIGATION =====
+function initializeSmoothScroll() {
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
             e.preventDefault();
-            showFlavorDetails(flavor, index);
             
-            // Add click animation
-            this.style.transform = 'scale(0.95)';
+            // Remove active class from all links
+            navLinks.forEach(nav => nav.classList.remove('active'));
+            
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Get target section
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                const offsetTop = targetSection.offsetTop - 80;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Update active nav link on scroll
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('section');
+        const scrollPos = window.scrollY + 100;
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    });
+}
+
+// ===== ANIMATIONS ON SCROLL =====
+function initializeAnimations() {
+    const animateElements = document.querySelectorAll('.animate__animated');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate__fadeInUp');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    animateElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// ===== CONTACT FORM HANDLING =====
+function initializeContactForm() {
+    const contactForm = document.querySelector('.contact-form');
+    
+    if (!contactForm) return;
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(this);
+        const name = this.querySelector('input[type="text"]').value;
+        const email = this.querySelector('input[type="email"]').value;
+        const message = this.querySelector('textarea').value;
+        
+        // Simple validation
+        if (!name || !email || !message) {
+            showNotification('Please fill in all fields!', 'error');
+            return;
+        }
+        
+        // Simulate form submission
+        showNotification('Thank you for your message! We will get back to you soon. 🍦', 'success');
+        
+        // Reset form
+        this.reset();
+    });
+}
+
+// ===== MENU INTERACTIONS =====
+function initializeMenuInteractions() {
+    const menuCards = document.querySelectorAll('.menu-card');
+    
+    menuCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-15px) scale(1.03)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+        
+        // Click effect
+        card.addEventListener('click', function() {
+            this.style.transform = 'translateY(-5px) scale(0.98)';
             setTimeout(() => {
-                this.style.transform = 'scale(1)';
+                this.style.transform = 'translateY(-15px) scale(1.03)';
             }, 150);
         });
     });
+}
 
-    // ===== SPARKLE PARTICLE EFFECT =====
-    function createSparkleParticles(parentElement, color) {
-        removeParticles(parentElement);
-        
-        const sparkleCount = 12;
-        for (let i = 0; i < sparkleCount; i++) {
-            const sparkle = document.createElement('div');
-            sparkle.className = 'sparkle';
-            
-            const angle = (i / sparkleCount) * Math.PI * 2;
-            const distance = 80;
-            const x = Math.cos(angle) * distance;
-            const y = Math.sin(angle) * distance;
-            
-            sparkle.style.cssText = `
-                position: absolute;
-                left: 50%;
-                top: 50%;
-                width: 15px;
-                height: 15px;
-                background: radial-gradient(circle, ${color} 0%, transparent 70%);
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 10;
-                transform: translate(-50%, -50%) translate(${x}px, ${y}px);
-                animation: sparkle 1s ease-out ${i * 0.1}s forwards;
-            `;
-            
-            parentElement.appendChild(sparkle);
-        }
+// ===== NOTIFICATION SYSTEM =====
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas fa-${getNotificationIcon(type)}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${getNotificationColor(type)};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        z-index: 10000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        max-width: 300px;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    // Remove after 5 seconds
+    setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 5000);
+}
+
+function getNotificationIcon(type) {
+    const icons = {
+        success: 'check-circle',
+        error: 'exclamation-circle',
+        info: 'info-circle',
+        warning: 'exclamation-triangle'
+    };
+    return icons[type] || 'info-circle';
+}
+
+function getNotificationColor(type) {
+    const colors = {
+        success: 'linear-gradient(135deg, #28a745, #20c997)',
+        error: 'linear-gradient(135deg, #dc3545, #e83e8c)',
+        info: 'linear-gradient(135deg, #17a2b8, #6f42c1)',
+        warning: 'linear-gradient(135deg, #ffc107, #fd7e14)'
+    };
+    return colors[type] || colors.info;
+}
+
+// ===== ADDITIONAL ENHANCEMENTS =====
+
+// Preload images for better performance
+function preloadImages() {
+    const images = [
+        'Foto/Ruko.png',
+        'Foto/ruko2.webp',
+        'Foto/ruko3.jpg',
+        'Foto/1.png',
+        'Foto/2.png',
+        'Foto/3.png',
+        'Foto/Logo.png'
+    ];
+    
+    images.forEach(src => {
+        const img = new Image();
+        img.src = src;
+    });
+}
+
+// Initialize image preloading
+preloadImages();
+
+// Add loading animation
+window.addEventListener('load', function() {
+    document.body.classList.add('loaded');
+    
+    // Remove loading animation if any
+    const loader = document.querySelector('.loader');
+    if (loader) {
+        loader.style.display = 'none';
+    }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    // Escape key to close modals or go back
+    if (e.key === 'Escape') {
+        // Add escape key functionality here
     }
     
-    function removeParticles(parentElement) {
-        const particles = parentElement.querySelectorAll('.menu-particle, .sparkle');
-        particles.forEach(particle => particle.remove());
+    // Space bar to pause carousel
+    if (e.key === ' ' && document.querySelector('.carousel')) {
+        const carousel = document.querySelector('.carousel');
+        carousel.carousel('pause');
     }
-
-    // ===== FLAVOR DETAILS MODAL =====
-    function showFlavorDetails(flavor, index) {
-        const flavorDetails = {
-            0: {
-                name: "Ice Cream Cup",
-                description: "Creamy Baskin Robbins ice cream served in our signature cup. Perfect for enjoying your favorite flavors anytime!",
-                flavors: ["Chocolate", "Vanilla", "Strawberry", "Mint Chocolate Chip", "Pralines 'n Cream"],
-                price: "$4.99 - $8.99",
-                features: ["Multiple Sizes", "Mix & Match Flavors", "Toppings Available"]
-            },
-            1: {
-                name: "Ice Cream Cone",
-                description: "Classic cone with your choice of delicious Baskin Robbins flavors. The perfect handheld treat!",
-                flavors: ["Butter Pecan", "Cookies & Cream", "Pistachio Almond", "Rocky Road", "Rainbow Sherbet"],
-                price: "$3.99 - $6.99",
-                features: ["Sugar Cone", "Waffle Cone", "Double Scoop Option"]
-            },
-            2: {
-                name: "Special Sundaes",
-                description: "Decadent sundaes loaded with toppings, sauces, and whipped cream. A true indulgence!",
-                flavors: ["Hot Fudge Brownie", "Caramel Praline", "Strawberry Shortcake", "Pineapple Coconut"],
-                price: "$6.99 - $12.99",
-                features: ["Hot Fudge", "Caramel Sauce", "Whipped Cream", "Cherry on Top"]
-            }
-        };
-        
-        const detail = flavorDetails[index];
-        
-        // Create modal
-        let modal = document.getElementById('flavorModal');
-        if (!modal) {
-            modal = document.createElement('div');
-            modal.id = 'flavorModal';
-            modal.className = 'modal fade';
-            modal.innerHTML = `
-                <div class="modal-dialog modal-dialog-centered modal-lg">
-                    <div class="modal-content" style="border-radius: 20px; overflow: hidden;">
-                        <div class="modal-header" style="background: linear-gradient(135deg, #D70060 0%, #0047AB 100%); color: white; border: none;">
-                            <h5 class="modal-title" style="font-weight: bold;">${detail.name}</h5>
-                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body" style="background: #FFF5F9; padding: 30px;">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h4 style="color: #D70060; margin-bottom: 15px;">Description</h4>
-                                    <p style="color: #333; line-height: 1.6;">${detail.description}</p>
-                                    
-                                    <h4 style="color: #D70060; margin-top: 25px; margin-bottom: 15px;">Popular Flavors</h4>
-                                    <div id="modalFlavorList"></div>
-                                </div>
-                                <div class="col-md-6">
-                                    <h4 style="color: #D70060; margin-bottom: 15px;">Features</h4>
-                                    <ul style="color: #333;">
-                                        ${detail.features.map(feature => `<li>${feature}</li>`).join('')}
-                                    </ul>
-                                    
-                                    <div class="text-center mt-4">
-                                        <div class="price-tag">${detail.price}</div>
-                                        <button class="btn btn-primary mt-3" style="background: linear-gradient(135deg, #D70060, #0047AB); border: none; padding: 12px 30px; border-radius: 25px; font-weight: bold;">
-                                            Add to Cart 🛒
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-        } else {
-            // Update existing modal content
-            modal.querySelector('.modal-title').textContent = detail.name;
-            modal.querySelector('.modal-body p').textContent = detail.description;
-            modal.querySelector('.price-tag').textContent = detail.price;
-            modal.querySelector('ul').innerHTML = detail.features.map(feature => `<li>${feature}</li>`).join('');
-        }
-
-        // Update flavor badges
-        const flavorList = detail.flavors.map(flav => 
-            `<span class="flavor-badge">${flav}</span>`
-        ).join('');
-        document.getElementById('modalFlavorList').innerHTML = flavorList;
-        
-        // Show modal
-        const bootstrapModal = new bootstrap.Modal(modal);
-        bootstrapModal.show();
-    }
-
-    // ===== CONTACT FORM ENHANCEMENT =====
-    const form = document.querySelector(".contact-form");
-    if (form) {
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            
-            // Show Baskin Robbins style alert
-            showBRAlert("Thank you for contacting Baskin Robbins! We'll get back to you soon with sweet deals! 🍦", "success");
-            
-            // Add celebration effect
-            createCelebration();
-            form.reset();
-        });
-    }
-
-    // ===== BASKIN ROBBINS ALERT =====
-    function showBRAlert(message, type) {
-        const alertDiv = document.createElement('div');
-        alertDiv.className = `br-alert alert-${type}`;
-        alertDiv.innerHTML = `
-            <div class="br-alert-content">
-                <span class="br-alert-icon">🍦</span>
-                <span class="br-alert-message">${message}</span>
-                <button class="br-alert-close">&times;</button>
-            </div>
-        `;
-        
-        document.body.appendChild(alertDiv);
-        
-        setTimeout(() => alertDiv.classList.add('show'), 100);
-        
-        alertDiv.querySelector('.br-alert-close').addEventListener('click', function() {
-            alertDiv.classList.remove('show');
-            setTimeout(() => alertDiv.remove(), 300);
-        });
-        
-        setTimeout(() => {
-            if (alertDiv.parentElement) {
-                alertDiv.classList.remove('show');
-                setTimeout(() => alertDiv.remove(), 300);
-            }
-        }, 5000);
-    }
-
-    // ===== CELEBRATION EFFECT =====
-    function createCelebration() {
-        const celebration = document.createElement('div');
-        celebration.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9998;
-        `;
-        
-        document.body.appendChild(celebration);
-        
-        // Create multiple ice cream emojis
-        for (let i = 0; i < 20; i++) {
-            const emoji = document.createElement('div');
-            emoji.innerHTML = '🍦';
-            emoji.style.cssText = `
-                position: absolute;
-                font-size: 2rem;
-                left: ${Math.random() * 100}%;
-                top: -50px;
-                animation: fall ${2 + Math.random() * 2}s ease-in forwards;
-                animation-delay: ${i * 0.1}s;
-            `;
-            
-            celebration.appendChild(emoji);
-        }
-        
-        // Clean up after animation
-        setTimeout(() => {
-            celebration.remove();
-        }, 3000);
-    }
-
-    // Add fall animation for celebration
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
 });
+
+console.log('All JavaScript features initialized! 🚀');
