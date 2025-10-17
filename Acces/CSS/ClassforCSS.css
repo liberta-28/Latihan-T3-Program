@@ -1,0 +1,335 @@
+/* ===== BASKIN ROBBINS COLOR THEME - FIXED ===== */
+:root {
+    --br-pink: #D70060;
+    --br-blue: #0047AB;
+    --br-light-pink: #FFE6F2;
+    --br-light-blue: #E6F0FF;
+    --br-white: #FFFFFF;
+    --br-cream: #FFF5F9;
+    --br-dark: #1a1a1a;
+}
+
+/* ===== GENERAL - FIXED ===== */
+body {
+    padding-top: 76px;
+    background: linear-gradient(135deg, var(--br-cream) 0%, var(--br-white) 50%, var(--br-light-blue) 100%) !important;
+    color: var(--br-dark) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+/* ===== OVERRIDE BOOTSTRAP DARK THEME ===== */
+.bg-dark {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+}
+
+.bg-black {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+}
+
+/* ===== HERO SECTION - FIXED ===== */
+.hero-section {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+    padding: 100px 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.content-center {
+    text-align: center;
+    width: 100%;
+}
+
+/* ===== CAROUSEL FIXES ===== */
+#servicesCarousel {
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+#servicesCarousel .carousel-item img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 20px;
+}
+
+/* ===== SERVICES SECTION - FIXED ===== */
+.HeroConfig2 {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+}
+
+.HeroTXT h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0;
+    color: var(--br-white) !important;
+}
+
+/* ===== MENU ITEMS ENHANCED STYLING ===== */
+.row.w-100.mx-0 {
+    background: var(--br-white);
+    padding: 40px 0;
+}
+
+.col-sm-4 {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 20px;
+    padding: 30px 20px !important;
+    margin: 10px 0;
+    background: var(--br-white);
+    box-shadow: 0 10px 30px rgba(215, 0, 96, 0.1);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.col-sm-4:hover {
+    border-color: var(--br-pink);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(215, 0, 96, 0.2);
+}
+
+.col-sm-4 h2 {
+    color: var(--br-pink);
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* ===== IMAGE HOVER EFFECT - ENHANCED ===== */
+.img-hover-zoom {
+    overflow: hidden;
+    border-radius: 20px;
+    display: inline-block;
+    border: 3px solid var(--br-light-pink);
+    transition: all 0.3s ease;
+}
+
+.img-hover-zoom:hover {
+    border-color: var(--br-pink);
+    transform: scale(1.05);
+}
+
+.img-hover-zoom img {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.15);
+    filter: brightness(1.1) saturate(1.2);
+}
+
+/* ===== PARTICLE ANIMATIONS ===== */
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg) translateX(60px) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(180deg) translateX(80px) rotate(-180deg);
+        opacity: 0.5;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    40%, 43% {
+        transform: translateY(-15px) scale(1.05);
+    }
+    70% {
+        transform: translateY(-7px) scale(1.02);
+    }
+}
+
+@keyframes sparkle {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1) rotate(180deg); opacity: 1; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+/* ===== MENU PARTICLE EFFECTS ===== */
+.menu-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--br-pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    animation: particleFloat 2s ease-in-out infinite;
+}
+
+.sparkle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, var(--br-blue) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 10;
+    animation: sparkle 1s ease-out forwards;
+}
+
+/* ===== BASKIN ROBBINS ALERT ===== */
+.br-alert {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--br-pink), var(--br-blue));
+    color: white;
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(215, 0, 96, 0.3);
+    transform: translateX(400px);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 9999;
+    max-width: 350px;
+}
+
+.br-alert.show {
+    transform: translateX(0);
+}
+
+.br-alert-content {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.br-alert-icon {
+    font-size: 1.5rem;
+}
+
+.br-alert-message {
+    flex: 1;
+    font-weight: 500;
+}
+
+.br-alert-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.br-alert-close:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===== FLAVOR BADGES ===== */
+.flavor-badge {
+    display: inline-block;
+    background: var(--br-light-pink);
+    color: var(--br-pink);
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 2px solid var(--br-pink);
+    transition: all 0.3s ease;
+}
+
+.flavor-badge:hover {
+    background: var(--br-pink);
+    color: white;
+    transform: scale(1.05);
+}
+
+.price-tag {
+    background: linear-gradient(135deg, var(--br-pink), var(--br-blue));
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(215, 0, 96, 0.3);
+}
+
+/* ===== SECTION STYLES - FIXED ===== */
+.section {
+    padding: 80px 0;
+}
+
+/* About Section - FIXED */
+#About.bg-light {
+    background: var(--br-light-pink) !important;
+}
+
+#About.text-dark {
+    color: var(--br-dark) !important;
+}
+
+#About h1 {
+    color: var(--br-pink) !important;
+}
+
+/* Contact Section - FIXED */
+#Contact.bg-dark {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+}
+
+/* Footer - FIXED */
+.footer.bg-dark {
+    background: linear-gradient(135deg, var(--br-pink) 0%, var(--br-blue) 100%) !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    #servicesCarousel .carousel-item img {
+        height: 350px;
+    }
+    
+    .hero-section {
+        padding: 80px 0;
+        min-height: auto;
+    }
+    
+    .col-sm-4 {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    #servicesCarousel .carousel-item img {
+        height: 250px;
+    }
+    
+    .img-hover-zoom img {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+}
